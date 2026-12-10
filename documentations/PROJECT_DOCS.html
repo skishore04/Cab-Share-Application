@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>skishore04/Cab-Share-Application — Project Documentation</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #4f46e5;
+        --code-bg: #0f172a;
+        --code-text: #e2e8f0;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 32px 16px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+        line-height: 1.65;
+      }
+      .container {
+        max-width: 920px;
+        margin: 0 auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 40px 44px;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      }
+      .meta-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        align-items: center;
+        padding-bottom: 18px;
+        margin-bottom: 26px;
+        border-bottom: 1px solid var(--border);
+        font-size: 12px;
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+      .meta-pill {
+        background: #eef2ff;
+        color: var(--accent);
+        border: 1px solid #c7d2fe;
+        padding: 3px 9px;
+        border-radius: 9999px;
+        font-weight: 600;
+      }
+      h1, h2, h3, h4 { color: #09090b; line-height: 1.3; margin-top: 1.6em; margin-bottom: 0.6em; }
+      h1 { font-size: 2rem; margin-top: 0; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+      h2 { font-size: 1.35rem; scroll-margin-top: 1rem; }
+      h2:target, h3:target, h4:target { text-decoration: underline; text-underline-offset: 4px; }
+      h3 { font-size: 1.1rem; }
+      p { margin: 0.85em 0; color: #1e293b; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      ul, ol { padding-left: 1.5rem; margin: 0.8em 0; }
+      li { margin: 0.35em 0; color: #1e293b; }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.875em;
+        background: #f1f5f9;
+        color: #3730a3;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+      .code-block {
+        margin: 1.2em 0;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--code-bg);
+        border: 1px solid #1e293b;
+      }
+      .code-lang {
+        padding: 6px 14px;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #94a3b8;
+        background: #1e293b;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .code-block pre {
+        margin: 0;
+        padding: 14px 16px;
+        overflow-x: auto;
+        color: var(--code-text);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      .code-block code {
+        background: transparent;
+        color: inherit;
+        padding: 0;
+      }
+      blockquote {
+        margin: 1em 0;
+        padding: 10px 16px;
+        border-left: 3px solid var(--accent);
+        background: #f8fafc;
+        color: var(--muted);
+        border-radius: 0 8px 8px 0;
+      }
+      .table-wrap { overflow-x: auto; margin: 1.2em 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
+      th { background: #f8fafc; font-weight: 600; }
+      hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0; }
+      @media print {
+        body { background: #ffffff; padding: 0; }
+        .container { border: none; box-shadow: none; padding: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <div class="meta-bar">
+        <span class="meta-pill">DocSync AI</span>
+        <span>Repo: skishore04/Cab-Share-Application</span>
+        <span>Branch: master</span>
+        <span>Commit: 5f85d3b</span>
+        <span>Source: documentations/PROJECT_DOCS.md</span>
+        <span>Generated: 2026-12-10T06:06:36.141Z</span>
+      </div>
+      <h1>Cab-Share-Application — Project documentation</h1>
+<h2 id="project-overview">Project overview</h2>
+<p>The <strong>Cab-Share-Application</strong> is a carpooling and ride-sharing mobile platform implemented as an Android application (<code>com.example.mycabshare</code>) targeting SDK 32 (<code>app/build.gradle</code>). According to project documentation and source structure (<code>README.md</code>), the ecosystem is designed around two primary application personas: <strong>Riders</strong> and <strong>Drivers</strong>. The system provides real-time ride tracking, user authentication, remote messaging notifications via Firebase Cloud Messaging, and mapping integrations via the Google Maps SDK and Google Directions API (<code>app/build.gradle</code>, <code>app/src/main/java/com/example/mycabshare/Remote/IGoogleAPI.java</code>).</p>
+<p>The project addresses the problem of matching riders with nearby drivers, managing trip lifecycles from search and discovery to completion, and maintaining geolocation awareness. Users interact with the app via various activities ranging from initial splash screens (<code>MainActivity.java</code>), authentication flows (<code>LoginActivity.java</code>, <code>PhoneLoginActivity.java</code>), to map interfaces (<code>MapsActivity2.java</code>). Externally, the project interfaces with Firebase services (Firebase Authentication, Realtime Database, and Cloud Messaging) and Google Maps platform APIs (<code>app/build.gradle</code>, <code>app/google-services.json</code>).</p>
+<p>Major capabilities observed in the codebase include:</p>
+<ul><li><strong>User Authentication</strong>: Supports phone number authentication via OTP (using <code>PinView</code> libraries in <code>PhoneLoginActivity.java</code>) and standard sign-in workflows.</li><li><strong>Real-Time Geolocation Tracking</strong>: Uses GeoFire data models (<code>DriverGeoModel.java</code>) and Google Play Services Location APIs to manage driver and rider spatial coordinates (<code>Common.java</code>).</li><li><strong>Remote Notifications</strong>: Handles incoming push notifications through <code>MyFirebaseMessagingService.java</code> to alert users of status updates or ride events.</li><li><strong>Mapping &amp; Routing</strong>: Integrates Google Maps and Retrofit-based clients (<code>RetrofitClient.java</code>, <code>IGoogleAPI.java</code>) to fetch directional data and display routes or nearby drivers.</li></ul>
+<p>A concrete example illustrating the project workflow begins when a driver opens the app, authenticates, and updates their location. Concurrently, a rider launches the application, searches for nearby drivers displayed on a map interface (<code>MapsActivity2.java</code>), initiates a trip through <code>FoundActivity.java</code>, and concludes the journey at <code>FinalActivity.java</code> or <code>LastActivity.java</code> where the trip is marked complete.</p>
+<h2 id="contents">Contents</h2>
+<ul><li><a href="#project-overview">Project overview</a></li><li><a href="#core-concepts">Core concepts</a></li><li><a href="#how-the-project-is-built">How the project is built</a></li><li><a href="#system-architecture">System architecture</a></li><li><a href="#how-it-works-end-to-end">How it works end to end</a></li><li><a href="#data-and-state">Data and state</a></li><li><a href="#interfaces-and-integrations">Interfaces and integrations</a></li><li><a href="#design-decisions-and-behavior">Design decisions and behavior</a></li><li><a href="#implementation-map">Implementation map</a></li><li><a href="#source-coverage">Source coverage</a></li></ul>
+<h2 id="core-concepts">Core concepts</h2>
+<p>To understand the runtime behavior of the Cab-Share-Application, it is necessary to define the domain-specific entities, models, and structural components implemented across the codebase.</p>
+<h3 id="actors-and-entities">Actors and Entities</h3>
+<ul><li><strong>Driver</strong>: A registered vehicle operator who shares location coordinates and receives ride requests. Drivers are represented in the database through models like <code>DriverInfoModel.java</code> and <code>DriverGeoModel.java</code>.</li><li><strong>Rider</strong>: A user searching for transportation, who interacts with map fragments and trip initiation activities (<code>FoundActivity.java</code>, <code>SearchActivity.java</code>).</li><li><strong>User</strong>: The baseline user entity defined in <code>User.java</code>, containing authentication identifiers (<code>num</code>) and messaging tokens (<code>token</code>).</li></ul>
+<h3 id="data-models-and-state-management">Data Models and State Management</h3>
+<p>The project relies on structured Plain Old Java Objects (POJOs) to map database state and network responses:</p>
+<div class="table-wrap"><table><thead><tr><th>Model Class</th><th>File Path</th><th>Primary Fields</th><th>Purpose</th></tr></thead><tbody><tr><td><code>DriverInfoModel</code></td><td><code>app/src/main/java/com/example/mycabshare/Model/DriverInfoModel.java</code></td><td><code>firstName</code>, <code>lastName</code>, <code>phoneNumber</code>, <code>avatar</code>, <code>rating</code></td><td>Stores driver profile details and user feedback ratings.</td></tr><tr><td><code>DriverGeoModel</code></td><td><code>app/src/main/java/com/example/mycabshare/Model/DriverGeoModel.java</code></td><td><code>key</code>, <code>geoLocation</code>, <code>DriverInfoModel</code></td><td>Combines GeoFire location data with driver profile information.</td></tr><tr><td><code>TokenModel</code></td><td><code>app/src/main/java/com/example/mycabshare/Model/TokenModel.java</code></td><td><code>token</code></td><td>Encapsulates Firebase Cloud Messaging registration tokens.</td></tr><tr><td><code>User</code></td><td><code>app/src/main/java/com/example/mycabshare/User.java</code></td><td><code>num</code>, <code>token</code></td><td>Represents general user credentials and device tokens.</td></tr></tbody></table></div>
+<h3 id="communication-and-networking-concepts">Communication and Networking Concepts</h3>
+<ul><li><strong>Retrofit Clients (<code>RetrofitClient.java</code>, <code>IGoogleAPI.java</code>)</strong>: The system configures Retrofit with scalar and Gson converters to query external mapping endpoints, specifically requesting directions data from Google Maps APIs using RxJava observables and HTTP query parameters.</li><li><strong>Firebase Messaging (<code>MyFirebaseMessagingService.java</code>)</strong>: Manages token refreshes (<code>onNewToken</code>) and remote message reception (<code>onMessageReceived</code>), leveraging utility methods in <code>Common.java</code> to display high-priority system notifications with custom notification channels.</li><li><strong>Callbacks (<code>IFirebaseDriverInfoListener.java</code>, <code>IFirebaseFailedListener.java</code>)</strong>: Asynchronous event handling interfaces used when retrieving database entities, ensuring clean separation between data loading success and failure states.</li></ul>
+<h2 id="how-the-project-is-built">How the project is built</h2>
+<p>The <strong>Cab-Share-Application</strong> codebase is organized as an Android application module (<code>app</code>) targeting SDK 32 (<code>app/build.gradle</code>). Written primarily in Java, the project integrates Google Play Services, Firebase SDKs, and Square&#39;s Retrofit library for external HTTP and map routing requests.</p>
+<h3 id="languages-frameworks-and-dependencies">Languages, Frameworks, and Dependencies</h3>
+<p>The core dependency stack defined in <code>app/build.gradle</code> includes:</p>
+<ul><li><strong>Android SDK &amp; UI Components</strong>: Targets compile SDK 32 and minimum SDK 21, employing AndroidX libraries, Material Design components, ConstraintLayout, and Navigation fragments (<code>activity_home.xml</code>, <code>content_home.xml</code>).</li><li><strong>Firebase Services</strong>: Utilizes Firebase Authentication, Realtime Database, and Firebase Cloud Messaging (<code>MyFirebaseMessagingService.java</code>, <code>RegisterActivity.java</code>) configured via <code>app/google-services.json</code> and the Google Services Gradle plugin (<code>build.gradle</code>).</li><li><strong>Google Maps &amp; Location</strong>: Integrates Google Maps SDK and Location services to display map markers, process spatial positioning, and fetch directional routes via GeoFire dependencies.</li><li><strong>Networking &amp; Serialization</strong>: Employs Retrofit 2 (<code>RetrofitClient.java</code>) coupled with <code>converter-scalars</code>, <code>converter-gson</code>, and RxJava 2 (<code>adapter-rxjava2</code>) to execute asynchronous API queries against Google Maps mapping endpoints (<code>IGoogleAPI.java</code>).</li><li><strong>UI Utilities</strong>: Incorporates third-party components like <code>PinView</code> (<code>com.chaos.view.PinView</code>) in <code>PhoneLoginActivity.java</code> for OTP input fields, and Glide for image handling.</li></ul>
+<h3 id="directory-mapping-and-entry-points">Directory Mapping and Entry Points</h3>
+<p>The source tree is rooted at <code>app/src/main/java/com/example/mycabshare/</code>, organized into functional packages:</p>
+<ul><li><strong><code>Model/</code></strong>: Contains Plain Old Java Objects (POJOs) mapping data models such as <code>DriverInfoModel.java</code>, <code>DriverGeoModel.java</code>, and <code>TokenModel.java</code>.</li><li><strong><code>Remote/</code></strong>: Houses network interface definitions (<code>IGoogleAPI.java</code>) and Retrofit connection initializers (<code>RetrofitClient.java</code>).</li><li><strong><code>Services/</code></strong>: Manages background messaging handlers via <code>MyFirebaseMessagingService.java</code>.</li><li><strong><code>Calback/</code></strong>: Defines asynchronous event listeners such as <code>IFirebaseDriverInfoListener.java</code> and <code>IFirebaseFailedListener.java</code>.</li><li><strong><code>Utils/</code></strong>: Contains helper routines like <code>UserUtils.java</code> for managing user state and database tokens.</li><li><strong>Activities</strong>: The root package contains top-level activities managing navigation flows, including <code>MainActivity.java</code>, <code>LoginActivity.java</code>, <code>PhoneLoginActivity.java</code>, <code>MapsActivity2.java</code>, <code>FoundActivity.java</code>, and <code>FinalActivity.java</code>.</li></ul>
+<h2 id="system-architecture">System architecture</h2>
+<p>The runtime environment of the Cab-Share-Application operates as a client-side Android application interacting synchronously and asynchronously with external cloud services. Execution state resides locally within Android Activity lifecycles, UI components, and cached memory, while persistent state and synchronization rely entirely on Firebase and Google platform APIs.</p>
+<h3 id="runtime-components-and-boundaries">Runtime Components and Boundaries</h3>
+<ul><li><strong>Client Application Layer</strong>: Handles user interactions, local animations (<code>MainActivity.java</code>), input validation, and map rendering (<code>MapsActivity2.java</code>).</li><li><strong>Location &amp; Geolocation Tracking</strong>: Executes background or foreground location updates using Google Play Services Location APIs and GeoFire structures.</li><li><strong>Remote Cloud Services (External)</strong>:</li><li><strong>Firebase Authentication &amp; Realtime Database</strong>: Stores user identities, authentication tokens, driver profiles, and spatial coordinates.</li><li><strong>Firebase Cloud Messaging (FCM)</strong>: Delivers push notifications across devices via <code>MyFirebaseMessagingService.java</code>.</li><li><strong>Google Maps &amp; Directions API</strong>: Provides mapping tiles, marker overlays, and routing calculations fetched through <code>RetrofitClient.java</code> and <code>IGoogleAPI.java</code>.</li></ul>
+<div class="code-block"><div class="code-lang">text</div><pre><code class="language-text">+-----------------------------------------------------------------------+
+|                           Android Client App                          | 
+|  [Activities / UI] ---&gt; [Location / GeoFire] ---&gt; [Retrofit Client]   | 
++-----------------------------------------------------------------------+
+             |                             |                  |
+             v                             v                  v
+  [Firebase Auth / DB]          [Firebase Cloud Messaging]  [Google Maps API]</code></pre></div>
+<h2 id="how-it-works-end-to-end">How it works end to end</h2>
+<p>The execution flow of the Cab-Share-Application spans user discovery, authentication, geolocation tracking, and trip lifecycle management.</p>
+<h3 id="application-initialization-and-authentication-flow">Application Initialization and Authentication Flow</h3>
+<ol><li><strong>Splash Screen</strong>: Upon launch, <code>MainActivity.java</code> displays a full-screen layout (<code>activity_main.xml</code>) with animated UI elements (<code>upanimation.xml</code>, <code>right_animation.xml</code>) and transitions to <code>LoginActivity.java</code>.</li><li><strong>Authentication Options</strong>: Users select either phone-based authentication or standard sign-in workflows. Phone sign-in uses <code>PhoneLoginActivity.java</code> with a <code>PinView</code> component to validate OTP codes.</li><li><strong>Token Management</strong>: Upon successful registration or login, user tokens are registered via <code>MyFirebaseMessagingService.java</code> and saved to the Firebase Realtime Database using utility classes (<code>UserUtils.java</code>).</li></ol>
+<h3 id="ride-discovery-and-trip-lifecycle-trace">Ride Discovery and Trip Lifecycle Trace</h3>
+<ol><li><strong>Driver/Rider Interface</strong>: Drivers and riders interact with map activities (<code>MapsActivity2.java</code>). The map initializes a Google Maps instance centered on coordinates (e.g., latitude <code>17.348382</code>, longitude <code>78.339812</code>) and plots marker options.</li><li><strong>Trip Initiation</strong>: A rider initiates a request sequence, transitioning execution to <code>FoundActivity.java</code>. Within <code>FoundActivity.java</code>, clicking the trip button invokes an <code>Intent</code> targeting <code>FinalActivity.java</code>.</li><li><strong>Trip Completion</strong>: <code>FinalActivity.java</code> renders the trip conclusion view (<code>activity_final.xml</code>). Selecting the exit view triggers an intent returning the user to <code>LoginActivity.java</code> while invoking <code>finishAffinity()</code> to clear the activity stack.</li></ol>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Trigger / Input</th><th>Processing Module</th><th>State Change / Output</th></tr></thead><tbody><tr><td>1. Launch</td><td>App start</td><td><code>MainActivity.java</code></td><td>Displays animated splash screen, transitions to <code>LoginActivity.java</code>.</td></tr><tr><td>2. Authentication</td><td>Phone OTP / Credentials</td><td><code>PhoneLoginActivity.java</code>, <code>RegisterActivity.java</code></td><td>Authenticates via Firebase and registers FCM tokens (<code>TokenModel.java</code>).</td></tr><tr><td>3. Mapping &amp; Search</td><td>Map view load</td><td><code>MapsActivity2.java</code></td><td>Renders Google Map fragment, adds location markers (<code>DriverGeoModel.java</code>).</td></tr><tr><td>4. Trip Processing</td><td>Trip button click</td><td><code>FoundActivity.java</code></td><td>Transitions application state to active trip processing.</td></tr><tr><td>5. Completion</td><td>Exit / Finish action</td><td><code>FinalActivity.java</code></td><td>Displays completion view and resets activity stack via <code>finishAffinity()</code>.</td></tr></tbody></table></div>
+<h2 id="data-and-state">Data and state</h2>
+<p>The Cab-Share-Application processes and persists user identity, push messaging tokens, driver spatial information, and directional mapping data. State transitions occur across Firebase services and local Android activities, coordinating between riders and drivers.</p>
+<h3 id="information-flow-and-schemas">Information Flow and Schemas</h3>
+<ul><li><strong>User and Authentication State</strong>: Baseline user credentials are represented by <code>User.java</code>, which stores a phone/account number (<code>num</code>) and an active Firebase Cloud Messaging token (<code>token</code>). Driver profile details are defined in <code>DriverInfoModel.java</code>, maintaining <code>firstName</code>, <code>lastName</code>, <code>phoneNumber</code>, <code>avatar</code>, and <code>rating</code> fields.</li><li><strong>Spatial and Location Data</strong>: Driver positions are tracked using GeoFire models. <code>DriverGeoModel.java</code> combines a database record key, a GeoFire <code>GeoLocation</code> instance, and a nested <code>DriverInfoModel</code> to represent nearby active drivers on map interfaces.</li><li><strong>Messaging Tokens</strong>: Firebase Cloud Messaging registration tokens are encapsulated via <code>TokenModel.java</code> and synchronized back to remote reference storage using utility functions when refreshed.</li></ul>
+<div class="table-wrap"><table><thead><tr><th>Model Class</th><th>Source Path</th><th>Primary Fields</th><th>Lifecycle &amp; Persistence</th></tr></thead><tbody><tr><td><code>User</code></td><td><code>app/src/main/java/com/example/mycabshare/User.java</code></td><td><code>num</code>, <code>token</code></td><td>Represents active session identity and notification dispatch targets.</td></tr><tr><td><code>DriverInfoModel</code></td><td><code>app/src/main/java/com/example/mycabshare/Model/DriverInfoModel.java</code></td><td><code>firstName</code>, <code>lastName</code>, <code>phoneNumber</code>, <code>avatar</code>, <code>rating</code></td><td>Stores persistent operator profile metadata in Firebase.</td></tr><tr><td><code>DriverGeoModel</code></td><td><code>app/src/main/java/com/example/mycabshare/Model/DriverGeoModel.java</code></td><td><code>key</code>, <code>geoLocation</code>, <code>DriverInfoModel</code></td><td>Maps real-time geospatial coordinates to driver entity profiles.</td></tr><tr><td><code>TokenModel</code></td><td><code>app/src/main/java/com/example/mycabshare/Model/TokenModel.java</code></td><td><code>token</code></td><td>Encapsulates push notification endpoints managed by FCM services.</td></tr></tbody></table></div>
+<h2 id="interfaces-and-integrations">Interfaces and integrations</h2>
+<p>External communications involve Google Maps platform APIs for spatial visualization and routing, alongside Firebase services for authentication, real-time database updates, and messaging.</p>
+<h3 id="public-boundaries-and-network-endpoints">Public Boundaries and Network Endpoints</h3>
+<ul><li><strong>Google Maps and Directions API</strong>: The application configures Retrofit clients via <code>RetrofitClient.java</code> using <code>Common.baseURL = &quot;https://googleapis.com&quot;</code>. <code>IGoogleAPI.java</code> defines network endpoints such as the directions query interface:</li></ul>
+<div class="code-block"><div class="code-lang">java</div><pre><code class="language-java">@GET(&quot;maps/api/directions/json&quot;)
+Observable&lt;String&gt; getDirection(
+    @Query(&quot;mode&quot;) String mode,
+    @Query(&quot;transit_routing_preference&quot;) String transit_routing,
+    @Query(&quot;origin&quot;) String from,
+    @Query(&quot;destination&quot;) String to,
+    @Query(&quot;key&quot;) String key
+);</code></pre></div>
+<ul><li><strong>Firebase Cloud Messaging</strong>: Incoming push notifications are intercepted by <code>MyFirebaseMessagingService.java</code>. The service parses incoming payload data maps for <code>NOTI_TITLE</code> and <code>NOTI_CONTENT</code> keys and dispatches local notifications via <code>Common.showNotification</code>.</li></ul>
+<h2 id="design-decisions-and-behavior">Design decisions and behavior</h2>
+<ul><li><strong>Asynchronous Callbacks</strong>: Data retrieval operations enforce decoupling through dedicated listener interfaces such as <code>IFirebaseDriverInfoListener.java</code> (<code>onDriverInfoLoadSuccess</code>) and <code>IFirebaseFailedListener.java</code> (<code>onFirebaseLoadFailed</code>), separating success and failure execution paths.</li><li><strong>UI Animations and Feedback</strong>: Startup flows and login activities employ explicit Android property and XML layout animations (<code>right_animation.xml</code>, <code>upanimation.xml</code>) managed via <code>AnimationUtils</code> within activities like <code>MainActivity.java</code> and <code>LoginActivity.java</code> to improve user experience during transitions.</li><li><strong>Observed Limits</strong>: The application targets Android SDK 32 with a minimum SDK of 21 (<code>app/build.gradle</code>). Explicit error handling is minimal across certain flow paths, falling back to basic toast messages upon login or registration failures.</li></ul>
+<h2 id="implementation-map">Implementation map</h2>
+<ul><li><code>app/src/main/java/com/example/mycabshare/MainActivity.java</code>: Implements the initial splash screen, manages full-screen window flags, and orchestrates startup delays before navigation.</li><li><code>app/src/main/java/com/example/mycabshare/Common.java</code>: Provides global utility functions, constants for Firebase references (<code>TOKEN_REFERENCE</code>, <code>DRIVERS_LOCATION_REFERENCE</code>), notification channel builders, and Retrofit client initializers.</li><li><code>app/src/main/java/com/example/mycabshare/Remote/IGoogleAPI.java</code> &amp; <code>RetrofitClient.java</code>: Define HTTP routing endpoints and singleton Retrofit configurations using scalar converters for map directions queries.</li><li><code>app/src/main/java/com/example/mycabshare/Services/MyFirebaseMessagingService.java</code>: Extends <code>FirebaseMessagingService</code> to capture FCM token updates and handle incoming remote push messages.</li></ul>
+<h2 id="source-coverage">Source coverage</h2>
+<p>This documentation is based on 46 source files read at <a href="https://github.com/skishore04/Cab-Share-Application/tree/5f85d3b659396b48adefa5d891a37fbeaefb535e" target="_blank" rel="noopener noreferrer">5f85d3b659396b48adefa5d891a37fbeaefb535e</a>. The scan found 117 eligible paths and sampled their contents. Some files may be represented by excerpts.</p>
+    </main>
+  </body>
+</html>
